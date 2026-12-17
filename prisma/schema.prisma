@@ -1,0 +1,53 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "sqlite"
+ url = env("DATABASE_URL")
+}
+model Profile {
+ id Int @id @default(1)
+ name String
+ title String
+ subtitle String
+ bio String
+ resumeUrl String
+ stats Json
+ animationPaths Json
+ chatbot Boolean
+ endpoint String
+ comingSoon Boolean
+}
+model Skill {
+ id Int @id @default(autoincrement())
+ name String
+ category String
+ icon String
+ order Int
+}
+model Project {
+ id Int @id @default(autoincrement())
+ title String
+ description String
+ tags String
+ githubUrl String
+ liveUrl String
+ status String
+ featured Boolean
+ order Int
+}
+model ContactLink {
+ id Int @id @default(autoincrement())
+ platform String
+ label String
+ value String
+ url String
+ order Int
+}
+model AdminUser {
+ id Int @id @default(1)
+ email String @unique
+ hash String
+ session String?
+ expires DateTime?
+}
